@@ -50,3 +50,10 @@
 
 # Embedded web-server pid file
 /.web-server-pid
+/.idea/.gitignore
+/.idea/copilot.data.migration.agent.xml
+/.idea/misc.xml
+/.idea/modules.xml
+/.idea/php.xml
+/.idea/simple-financials.iml
+/.idea/vcs.xml
