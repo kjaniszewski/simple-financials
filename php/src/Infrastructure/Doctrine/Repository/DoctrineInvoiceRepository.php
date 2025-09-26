@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Infrastructure\Doctrine\Repository;
+
+use App\Domain\Finance\Contractor\ContractorId;
+use App\Domain\Finance\Invoice\Invoice;
+use App\Domain\Finance\Invoice\InvoiceId;
+use App\Domain\Finance\Repository\InvoiceRepository;
+use Doctrine\ORM\EntityManagerInterface;
+use DateTimeImmutable;
+
+final class DoctrineInvoiceRepository implements InvoiceRepository
+{
+    public function __construct(private EntityManagerInterface $em)
+    {
+    }
+
+    public function get(InvoiceId $id) : ?Invoice
+    {
+        return $this->em->find(Invoice::class, $id);
+    }
+
+    public function save(Invoice $invoice) : void
+    {
+        $this->em->persist($invoice);
+    }
+
+    public function overdueUnpaidTotalForContractor(ContractorId $contractorId, DateTimeImmutable $now) : int
+    {
+        $qb = $this->em->createQueryBuilder()
+            ->select('COALESCE(SUM(i.amount), 0)')
+            ->from(Invoice::class, 'i')
+            ->where(
+                'i.contractorId = :contractorId'
+            )
+            ->andWhere('i.paid = false')
+            ->andWhere('i.dueDate < :now')
+            ->andWhere('i.deletedAt IS NULL')
+            ->setParameters(
+                [
+                    'contractorId' => $contractorId,
+                    'now' => $now
+                ]
+            );
+
+        $scalar = $qb->getQuery()->getSingleScalarResult();
+        return (int)$scalar;
+    }
+}

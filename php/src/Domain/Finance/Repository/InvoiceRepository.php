@@ -14,7 +14,7 @@ interface InvoiceRepository
     public function save(Invoice $invoice): void;
 
     public function overdueUnpaidTotalForContractor(
-        ContractorId $id,
+        ContractorId $contractorId,
         DateTimeImmutable $now
     );
 }

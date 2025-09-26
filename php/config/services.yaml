@@ -18,3 +18,29 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    _instanceof:
+        App\Application\WarningGenerator\WarningGenerator:
+            tags:
+                - { name: 'app.warning_generator' }
+
+    App\Application\WarningGenerator\GenerateAllWarningsHandler:
+        arguments:
+            $generators: !tagged_iterator 'app.warning_generator'
+
+    App\Domain\Shared\TransactionalSession: '@App\Infrastructure\Doctrine\DoctrineTransactionalSession'
+    App\Infrastructure\Doctrine\DoctrineTransactionalSession:
+        arguments: [ '@doctrine.orm.entity_manager' ]
+
+    # Repositories
+    App\Domain\Finance\Repository\ContractorRepository: '@App\Infrastructure\Doctrine\Repository\DoctrineContractorRepository'
+    App\Infrastructure\Doctrine\Repository\DoctrineContractorRepository: ~
+
+    App\Domain\Finance\Repository\InvoiceRepository: '@App\Infrastructure\Doctrine\Repository\DoctrineInvoiceRepository'
+    App\Infrastructure\Doctrine\Repository\DoctrineInvoiceRepository: ~
+
+    App\Domain\Finance\Repository\BudgetRepository: '@App\Infrastructure\Doctrine\Repository\DoctrineBudgetRepository'
+    App\Infrastructure\Doctrine\Repository\DoctrineBudgetRepository: ~
+
+    App\Domain\Core\Repository\WarningRepository: '@App\Infrastructure\Doctrine\Repository\DoctrineWarningRepository'
+    App\Infrastructure\Doctrine\Repository\DoctrineWarningRepository: ~

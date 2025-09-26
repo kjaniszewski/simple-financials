@@ -5,9 +5,7 @@ namespace App\Application\WarningGenerator;
 final class GenerateAllWarningsHandler
 {
     /** @param iterable<WarningGenerator> $generators */
-    public function __construct(
-//        private iterable $generators
-    )
+    public function __construct(private iterable $generators)
     {
     }
 
