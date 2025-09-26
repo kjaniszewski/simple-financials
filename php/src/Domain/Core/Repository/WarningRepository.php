@@ -12,11 +12,13 @@ interface WarningRepository
 
     /**
      * @param WarningSubject $subject
-     * @param WarningCategory $CONTRACTOR_DEBT_LIMIT_EXCEEDED
+     * @param WarningCategory $category
      * @return Warning|null
      */
     public function findOpenBySubjectAndCategory(
         WarningSubject $subject,
-        WarningCategory $CONTRACTOR_DEBT_LIMIT_EXCEEDED
+        WarningCategory $category
     ) : ?Warning;
+
+    public function iterateOpenByCategory(WarningCategory $category);
 }

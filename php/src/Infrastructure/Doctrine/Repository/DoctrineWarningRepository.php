@@ -40,4 +40,17 @@ final class DoctrineWarningRepository implements WarningRepository
 
         return $qb->getQuery()->getOneOrNullResult();
     }
+
+    public function iterateOpenByCategory(WarningCategory $category) : iterable
+    {
+        $qb = $this->em->createQueryBuilder()
+            ->select('w')
+            ->from(Warning::class, 'w')
+            ->where('w.category = :cat')
+            ->andWhere('w.state = :state')
+            ->andWhere('w.deletedAt IS NULL')
+            ->setParameters(['cat' => $category, 'state' => WarningState::OPEN]);
+
+        return $qb->getQuery()->toIterable();
+    }
 }

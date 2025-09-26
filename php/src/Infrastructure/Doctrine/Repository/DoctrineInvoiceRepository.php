@@ -46,4 +46,17 @@ final class DoctrineInvoiceRepository implements InvoiceRepository
         $scalar = $qb->getQuery()->getSingleScalarResult();
         return (int)$scalar;
     }
+
+    public function iterateOverdueUnpaid(DateTimeImmutable $now) : iterable
+    {
+        $qb = $this->em->createQueryBuilder()
+            ->select('i')
+            ->from(Invoice::class, 'i')
+            ->where('i.paid = false')
+            ->andWhere('i.dueDate < :now')
+            ->andWhere('i.deletedAt IS NULL')
+            ->setParameter('now', $now);
+
+        return $qb->getQuery()->toIterable();
+    }
 }

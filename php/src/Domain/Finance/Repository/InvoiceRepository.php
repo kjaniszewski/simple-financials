@@ -17,4 +17,6 @@ interface InvoiceRepository
         ContractorId $contractorId,
         DateTimeImmutable $now
     );
+
+    public function iterateOverdueUnpaid(DateTimeImmutable $now);
 }

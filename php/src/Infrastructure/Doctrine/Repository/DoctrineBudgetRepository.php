@@ -22,4 +22,14 @@ final class DoctrineBudgetRepository implements BudgetRepository
     {
         $this->em->persist($budget);
     }
+
+    public function iterateAll() : iterable
+    {
+        $qb = $this->em->createQueryBuilder()
+            ->select('b')
+            ->from(Budget::class, 'b')
+            ->where('b.deletedAt IS NULL');
+
+        return $qb->getQuery()->toIterable();
+    }
 }
