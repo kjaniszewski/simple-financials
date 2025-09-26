@@ -8,7 +8,8 @@ use App\Domain\Finance\Invoice\Invoice;
 use App\Domain\Finance\Invoice\InvoiceId;
 use App\Domain\Finance\Invoice\InvoiceNumber;
 use App\Domain\Shared\Money;
-use App\Infrastructure\Doctrine\Type\ContractorIdType;
+use DateTime;
+use DateTimeImmutable;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Faker\Factory;
@@ -34,7 +35,7 @@ class ContractorFixtures extends Fixture
                     $contractor->id(),
                     Money::fromMinor($faker->numberBetween(10000, 10000000)),
                     (random_int(0, 100) % 2) === 0,
-                    \DateTimeImmutable::createFromMutable((new \DateTime())->modify(random_int(-14, 14) . ' days'))
+                    DateTimeImmutable::createFromMutable((new DateTime())->modify(random_int(-14, 14) . ' days'))
                 );
 
                 $manager->persist($invoice);

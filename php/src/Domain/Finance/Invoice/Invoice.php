@@ -8,6 +8,7 @@ use App\Domain\Shared\AggregateRoot;
 use App\Domain\Shared\Money;
 use App\Domain\Shared\SoftDeletable;
 use DateTimeImmutable;
+use InvalidArgumentException;
 
 final class Invoice extends AggregateRoot
 {
@@ -69,7 +70,7 @@ final class Invoice extends AggregateRoot
     public function changeDueDate(DateTimeImmutable $date) : void
     {
         if ($date < $this->createdAt) {
-            throw new \InvalidArgumentException('Due date cannot be in the past');
+            throw new InvalidArgumentException('Due date cannot be in the past');
         }
 
         $this->dueDate = $date;
@@ -78,7 +79,7 @@ final class Invoice extends AggregateRoot
     public function changeAmount(Money $amount) : void
     {
         if ($amount->isNegative()) {
-            throw new \InvalidArgumentException('Amount cannot be negative');
+            throw new InvalidArgumentException('Amount cannot be negative');
         }
 
         $this->amount = $amount;

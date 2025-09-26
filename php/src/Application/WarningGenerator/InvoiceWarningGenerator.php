@@ -8,6 +8,7 @@ use App\Domain\Core\Warning\WarningCategory;
 use App\Domain\Core\Warning\WarningSubject;
 use App\Domain\Finance\Repository\InvoiceRepository;
 use App\Domain\Shared\TransactionalSession;
+use DateTimeImmutable;
 
 final class InvoiceWarningGenerator implements WarningGenerator
 {
@@ -20,7 +21,7 @@ final class InvoiceWarningGenerator implements WarningGenerator
     public function generate(): WarningGenerationReport
     {
         $report = WarningGenerationReport::empty(WarningCategory::INVOICE_OVERDUE->value);
-        $now = new \DateTimeImmutable();
+        $now = new DateTimeImmutable();
 
         return $this->tx->transactional(function () use ($report, $now) {
             $activeSubjects = [];

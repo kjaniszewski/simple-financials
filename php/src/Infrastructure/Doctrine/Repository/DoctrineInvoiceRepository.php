@@ -6,8 +6,8 @@ use App\Domain\Finance\Contractor\ContractorId;
 use App\Domain\Finance\Invoice\Invoice;
 use App\Domain\Finance\Invoice\InvoiceId;
 use App\Domain\Finance\Repository\InvoiceRepository;
-use Doctrine\ORM\EntityManagerInterface;
 use DateTimeImmutable;
+use Doctrine\ORM\EntityManagerInterface;
 
 final class DoctrineInvoiceRepository implements InvoiceRepository
 {

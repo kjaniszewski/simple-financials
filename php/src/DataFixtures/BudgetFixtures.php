@@ -4,11 +4,6 @@ namespace App\DataFixtures;
 
 use App\Domain\Finance\Budget\Budget;
 use App\Domain\Finance\Budget\BudgetId;
-use App\Domain\Finance\Contractor\Contractor;
-use App\Domain\Finance\Contractor\ContractorId;
-use App\Domain\Finance\Invoice\Invoice;
-use App\Domain\Finance\Invoice\InvoiceId;
-use App\Domain\Finance\Invoice\InvoiceNumber;
 use App\Domain\Shared\Money;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
