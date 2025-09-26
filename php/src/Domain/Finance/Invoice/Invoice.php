@@ -20,10 +20,9 @@ final class Invoice extends AggregateRoot
         private ContractorId $contractorId,
         private Money $amount,
         private bool $paid,
-        private DateTimeImmutable $dueDate,
-        DateTimeImmutable $now
+        private DateTimeImmutable $dueDate
     ) {
-        $this->initTimestamps($now);
+        $this->initTimestamps(new DateTimeImmutable());
     }
 
     public function id() : InvoiceId

@@ -29,9 +29,9 @@ final class Contractor extends AggregateRoot
         return $this->name;
     }
 
-    public function rename(string $name, DateTimeImmutable $now) : void
+    public function rename(string $name) : void
     {
         $this->name = $name;
-        $this->touch($now);
+        $this->touch(new DateTimeImmutable());
     }
 }
