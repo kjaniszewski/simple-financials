@@ -8,7 +8,7 @@ use Doctrine\DBAL\Types\Type;
 
 abstract class AbstractUuidBackedIdType extends Type
 {
-    abstract protected function className(): string; // np. App\Finance\Domain\Contractor\ContractorId
+    abstract protected function className(): string;
 
     public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
@@ -39,6 +39,7 @@ abstract class AbstractUuidBackedIdType extends Type
         if (is_string($value)) {
             return $value;
         }
+
         throw ConversionException::conversionFailedInvalidType($value, $this->getName(), ['string', $cls]);
     }
 

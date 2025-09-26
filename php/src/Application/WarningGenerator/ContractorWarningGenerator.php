@@ -39,6 +39,7 @@ final class ContractorWarningGenerator implements WarningGenerator
                 );
 
                 if ($sumMinor > self::THRESHOLD_MINOR) {
+                    echo "Contractor {$contractor->id()->toString()} has overdue invoices, amount: {$sumMinor}\n";
                     if ($open) {
                         $open->sustain();
                         $this->warnings->save($open);
@@ -49,7 +50,7 @@ final class ContractorWarningGenerator implements WarningGenerator
                         $report->addAdded();
                     }
                 } else if ($open) {
-                    $open->close($now);
+                    $open->close();
                     $this->warnings->save($open);
                     $report->addClosed();
                 }

@@ -24,4 +24,9 @@ final readonly class ContractorId
     {
         return $this->uuid->toString();
     }
+
+    public function __toString() : string
+    {
+        return $this->toString();
+    }
 }

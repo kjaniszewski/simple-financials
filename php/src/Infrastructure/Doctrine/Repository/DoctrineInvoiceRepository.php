@@ -33,7 +33,7 @@ final class DoctrineInvoiceRepository implements InvoiceRepository
             ->where(
                 'i.contractorId = :contractorId'
             )
-            ->andWhere('i.paid = false')
+            ->andWhere('i.paid = 0')
             ->andWhere('i.dueDate < :now')
             ->andWhere('i.deletedAt IS NULL')
             ->setParameters(
