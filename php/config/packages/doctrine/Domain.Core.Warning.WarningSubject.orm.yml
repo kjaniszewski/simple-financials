@@ -1,0 +1,10 @@
+App\Domain\Core\Warning\WarningSubject:
+    type: embeddable
+    fields:
+        type:
+            type: warning_subject_type
+            column: type
+        id:
+            type: string
+            length: 36
+            column: id

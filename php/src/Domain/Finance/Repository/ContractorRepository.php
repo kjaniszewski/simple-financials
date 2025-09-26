@@ -9,4 +9,7 @@ interface ContractorRepository
 {
     public function get(ContractorId $id): ?Contractor;
     public function save(Contractor $contractor): void;
+
+    /** @return iterable<Contractor> */
+    public function iterateAll(): iterable;
 }

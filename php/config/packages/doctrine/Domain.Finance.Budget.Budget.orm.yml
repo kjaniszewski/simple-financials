@@ -1,0 +1,25 @@
+App\Domain\Finance\Budget\Budget:
+    type: entity
+    table: budgets
+    id:
+        id:
+            column: id
+            type: budget_id
+            generator: { strategy: NONE }
+    fields:
+        name:
+            type: string
+            length: 255
+        balance:
+            type: money_minor
+            column: balance_minor
+        createdAt:
+            type: datetime_immutable
+            column: created_at
+        updatedAt:
+            type: datetime_immutable
+            column: updated_at
+        deletedAt:
+            type: datetime_immutable
+            nullable: true
+            column: deleted_at

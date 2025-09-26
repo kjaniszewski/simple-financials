@@ -1,0 +1,40 @@
+App\Domain\Core\Warning\Warning:
+    type: entity
+    table: warnings
+    id:
+        id:
+            column: id
+            type: warning_id
+            generator: { strategy: NONE }
+
+    embedded:
+        subject:
+            class: App\Domain\Core\Warning\WarningSubject
+            columnPrefix: subject_
+
+    fields:
+        category:
+            type: warning_category
+            column: category
+        state:
+            type: warning_state
+            column: state
+        createdAt:
+            type: datetime_immutable
+            column: created_at
+        updatedAt:
+            type: datetime_immutable
+            column: updated_at
+        closedAt:
+            type: datetime_immutable
+            nullable: true
+            column: closed_at
+        deletedAt:
+            type: datetime_immutable
+            nullable: true
+            column: deleted_at
+    indexes:
+        warnings_idx_subject_cat_state:
+            columns: [ subject_type, subject_id, category, state ]
+        warnings_idx_cat_state:
+            columns: [ category, state ]
