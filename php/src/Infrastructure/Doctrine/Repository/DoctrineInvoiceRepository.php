@@ -15,17 +15,17 @@ final class DoctrineInvoiceRepository implements InvoiceRepository
     {
     }
 
-    public function get(InvoiceId $id) : ?Invoice
+    public function get(InvoiceId $id): ?Invoice
     {
         return $this->em->find(Invoice::class, $id);
     }
 
-    public function save(Invoice $invoice) : void
+    public function save(Invoice $invoice): void
     {
         $this->em->persist($invoice);
     }
 
-    public function overdueUnpaidTotalForContractor(ContractorId $contractorId, DateTimeImmutable $now) : int
+    public function overdueUnpaidTotalForContractor(ContractorId $contractorId, DateTimeImmutable $now): int
     {
         $qb = $this->em->createQueryBuilder()
             ->select('COALESCE(SUM(i.amount), 0)')
@@ -47,7 +47,7 @@ final class DoctrineInvoiceRepository implements InvoiceRepository
         return (int)$scalar;
     }
 
-    public function iterateOverdueUnpaid(DateTimeImmutable $now) : iterable
+    public function iterateOverdueUnpaid(DateTimeImmutable $now): iterable
     {
         $qb = $this->em->createQueryBuilder()
             ->select('i')

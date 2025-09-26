@@ -10,12 +10,12 @@ final class InvoiceNumberType extends Type
 {
     public const NAME = 'invoice_number';
 
-    public function getSQLDeclaration(array $column, AbstractPlatform $platform) : string
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
         return $platform->getVarcharTypeDeclarationSQL(['length' => 190]);
     }
 
-    public function convertToPHPValue($value, AbstractPlatform $platform) : ?InvoiceNumber
+    public function convertToPHPValue($value, AbstractPlatform $platform): ?InvoiceNumber
     {
         if ($value === null || $value instanceof InvoiceNumber) {
             return $value;
@@ -25,7 +25,7 @@ final class InvoiceNumberType extends Type
         return InvoiceNumber::fromString((string)$value);
     }
 
-    public function convertToDatabaseValue($value, AbstractPlatform $platform) : ?string
+    public function convertToDatabaseValue($value, AbstractPlatform $platform): ?string
     {
         if ($value === null) {
             return null;
@@ -35,12 +35,12 @@ final class InvoiceNumberType extends Type
         return $value instanceof InvoiceNumber ? $value->toString() : (string)$value;
     }
 
-    public function getName() : string
+    public function getName(): string
     {
         return self::NAME;
     }
 
-    public function requiresSQLCommentHint(AbstractPlatform $platform) : bool
+    public function requiresSQLCommentHint(AbstractPlatform $platform): bool
     {
         return true;
     }

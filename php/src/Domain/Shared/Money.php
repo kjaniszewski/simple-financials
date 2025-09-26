@@ -8,17 +8,17 @@ final readonly class Money
     {
     }
 
-    public static function fromMinor(int $amountMinor) : self
+    public static function fromMinor(int $amountMinor): self
     {
         return new self($amountMinor);
     }
 
-    public function isNegative() : bool
+    public function isNegative(): bool
     {
         return $this->amountMinor < 0;
     }
 
-    public function toMinor() : int
+    public function toMinor(): int
     {
         return $this->amountMinor;
     }

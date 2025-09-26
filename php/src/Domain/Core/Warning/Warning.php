@@ -24,42 +24,42 @@ final class Warning extends AggregateRoot
         $this->initTimestamps(new DateTimeImmutable());
     }
 
-    public static function open(WarningSubject $subject, WarningCategory $category) : self
+    public static function open(WarningSubject $subject, WarningCategory $category): self
     {
         return new self(WarningId::new(), $subject, $category);
     }
 
-    public function id() : WarningId
+    public function id(): WarningId
     {
         return $this->id;
     }
 
-    public function subject() : WarningSubject
+    public function subject(): WarningSubject
     {
         return $this->subject;
     }
 
-    public function category() : WarningCategory
+    public function category(): WarningCategory
     {
         return $this->category;
     }
 
-    public function state() : WarningState
+    public function state(): WarningState
     {
         return $this->state;
     }
 
-    public function closedAt() : ?DateTimeImmutable
+    public function closedAt(): ?DateTimeImmutable
     {
         return $this->closedAt;
     }
 
-    public function sustain() : void
+    public function sustain(): void
     {
         $this->touch(new DateTimeImmutable());
     }
 
-    public function close() : void
+    public function close(): void
     {
         if ($this->state === WarningState::CLOSED) {
             return;
@@ -70,7 +70,7 @@ final class Warning extends AggregateRoot
         $this->touch(new DateTimeImmutable());
     }
 
-    public function isSameKind(WarningSubject $subject, WarningCategory $category) : bool
+    public function isSameKind(WarningSubject $subject, WarningCategory $category): bool
     {
         return $this->category === $category && $this->subject->equals($subject);
     }

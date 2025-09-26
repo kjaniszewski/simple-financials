@@ -18,10 +18,10 @@ interface WarningRepository
     public function findOpenBySubjectAndCategory(
         WarningSubject $subject,
         WarningCategory $category
-    ) : ?Warning;
+    ): ?Warning;
 
     /**
      * @return iterable<Warning>
      */
-    public function iterateOpenByCategory(WarningCategory $category) : iterable;
+    public function iterateOpenByCategory(WarningCategory $category): iterable;
 }

@@ -10,7 +10,7 @@ final class GenerateAllWarningsHandler
     }
 
     /** @return WarningGenerationReport[] */
-    public function __invoke() : array
+    public function __invoke(): array
     {
         $reports = [];
 

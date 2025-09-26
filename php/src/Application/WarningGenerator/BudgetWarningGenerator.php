@@ -18,11 +18,11 @@ final class BudgetWarningGenerator implements WarningGenerator
     ) {
     }
 
-    public function generate() : WarningGenerationReport
+    public function generate(): WarningGenerationReport
     {
         $report = WarningGenerationReport::empty(WarningCategory::BUDGET_BELOW_ZERO->value);
 
-        return $this->tx->transactional(fn: function () use ($report) : WarningGenerationReport {
+        return $this->tx->transactional(fn: function () use ($report): WarningGenerationReport {
             $activeSubjects = [];
 
             foreach ($this->budgets->iterateAll() as $budget) {

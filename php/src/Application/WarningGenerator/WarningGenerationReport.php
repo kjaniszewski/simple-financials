@@ -12,22 +12,22 @@ final class WarningGenerationReport
     ) {
     }
 
-    public static function empty(string $category) : self
+    public static function empty(string $category): self
     {
         return new self($category, 0, 0, 0);
     }
 
-    public function addAdded(int $n = 1) : void
+    public function addAdded(int $n = 1): void
     {
         $this->added += $n;
     }
 
-    public function addSustained(int $n = 1) : void
+    public function addSustained(int $n = 1): void
     {
         $this->sustained += $n;
     }
 
-    public function addClosed(int $n = 1) : void
+    public function addClosed(int $n = 1): void
     {
         $this->closed += $n;
     }

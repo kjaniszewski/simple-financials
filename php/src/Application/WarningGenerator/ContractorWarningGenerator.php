@@ -23,7 +23,7 @@ final class ContractorWarningGenerator implements WarningGenerator
     ) {
     }
 
-    public function generate() : WarningGenerationReport
+    public function generate(): WarningGenerationReport
     {
         $report = WarningGenerationReport::empty(WarningCategory::CONTRACTOR_DEBT_LIMIT_EXCEEDED->value);
 
@@ -49,7 +49,7 @@ final class ContractorWarningGenerator implements WarningGenerator
                         $this->warnings->save($warning);
                         $report->addAdded();
                     }
-                } else if ($open) {
+                } elseif ($open) {
                     $open->close();
                     $this->warnings->save($open);
                     $report->addClosed();

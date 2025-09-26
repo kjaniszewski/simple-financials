@@ -7,9 +7,11 @@ use Doctrine\ORM\EntityManagerInterface;
 
 final class DoctrineTransactionalSession implements TransactionalSession
 {
-    public function __construct(private EntityManagerInterface $em) {}
+    public function __construct(private EntityManagerInterface $em)
+    {
+    }
 
-    public function transactional(callable $fn) : mixed
+    public function transactional(callable $fn): mixed
     {
         return $this->em->wrapInTransaction(function () use ($fn) {
             $result = $fn();

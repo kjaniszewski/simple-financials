@@ -10,12 +10,12 @@ final class WarningCategoryType extends Type
 {
     public const NAME = 'warning_category';
 
-    public function getSQLDeclaration(array $column, AbstractPlatform $platform) : string
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
         return $platform->getVarcharTypeDeclarationSQL(['length' => 100]);
     }
 
-    public function convertToPHPValue($value, AbstractPlatform $platform) : ?WarningCategory
+    public function convertToPHPValue($value, AbstractPlatform $platform): ?WarningCategory
     {
         if ($value === null || $value instanceof WarningCategory) {
             return $value;
@@ -25,7 +25,7 @@ final class WarningCategoryType extends Type
         return WarningCategory::from((string)$value);
     }
 
-    public function convertToDatabaseValue($value, AbstractPlatform $platform) : ?string
+    public function convertToDatabaseValue($value, AbstractPlatform $platform): ?string
     {
         if ($value === null) {
             return null;
@@ -35,12 +35,12 @@ final class WarningCategoryType extends Type
         return $value instanceof WarningCategory ? $value->value : (string)$value;
     }
 
-    public function getName() : string
+    public function getName(): string
     {
         return self::NAME;
     }
 
-    public function requiresSQLCommentHint(AbstractPlatform $platform) : bool
+    public function requiresSQLCommentHint(AbstractPlatform $platform): bool
     {
         return true;
     }

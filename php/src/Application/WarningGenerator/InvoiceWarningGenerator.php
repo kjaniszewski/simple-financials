@@ -16,7 +16,8 @@ final class InvoiceWarningGenerator implements WarningGenerator
         private InvoiceRepository $invoices,
         private WarningRepository $warnings,
         private TransactionalSession $tx
-    ) {}
+    ) {
+    }
 
     public function generate(): WarningGenerationReport
     {

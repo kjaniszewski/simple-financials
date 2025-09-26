@@ -19,17 +19,17 @@ final class Contractor extends AggregateRoot
         $this->initTimestamps(new DateTimeImmutable());
     }
 
-    public function id() : ContractorId
+    public function id(): ContractorId
     {
         return $this->id;
     }
 
-    public function name() : string
+    public function name(): string
     {
         return $this->name;
     }
 
-    public function rename(string $name) : void
+    public function rename(string $name): void
     {
         $this->name = $name;
         $this->touch(new DateTimeImmutable());

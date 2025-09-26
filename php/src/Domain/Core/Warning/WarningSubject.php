@@ -10,32 +10,32 @@ final class WarningSubject
     ) {
     }
 
-    public static function contractor(string $id) : self
+    public static function contractor(string $id): self
     {
         return new self(WarningSubjectType::CONTRACTOR, $id);
     }
 
-    public static function invoice(string $id) : self
+    public static function invoice(string $id): self
     {
         return new self(WarningSubjectType::INVOICE, $id);
     }
 
-    public static function budget(string $id) : self
+    public static function budget(string $id): self
     {
         return new self(WarningSubjectType::BUDGET, $id);
     }
 
-    public function type() : WarningSubjectType
+    public function type(): WarningSubjectType
     {
         return $this->type;
     }
 
-    public function id() : string
+    public function id(): string
     {
         return $this->id;
     }
 
-    public function equals(self $other) : bool
+    public function equals(self $other): bool
     {
         return $this->type === $other->type && $this->id === $other->id;
     }

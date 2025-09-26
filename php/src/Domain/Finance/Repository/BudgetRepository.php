@@ -13,5 +13,5 @@ interface BudgetRepository
     /**
      * @return iterable<Budget>
      */
-    public function iterateAll() : iterable;
+    public function iterateAll(): iterable;
 }

@@ -8,12 +8,12 @@ final readonly class InvoiceNumber
     {
     }
 
-    public static function fromString(string $value) : self
+    public static function fromString(string $value): self
     {
         return new self($value);
     }
 
-    public function toString() : string
+    public function toString(): string
     {
         return $this->value;
     }

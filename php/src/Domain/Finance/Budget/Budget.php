@@ -21,34 +21,34 @@ final class Budget extends AggregateRoot
         $this->initTimestamps(new DateTimeImmutable());
     }
 
-    public function id() : BudgetId
+    public function id(): BudgetId
     {
         return $this->id;
     }
 
-    public function name() : string
+    public function name(): string
     {
         return $this->name;
     }
 
-    public function balance() : Money
+    public function balance(): Money
     {
         return $this->balance;
     }
 
-    public function rename(string $name) : void
+    public function rename(string $name): void
     {
         $this->name = $name;
         $this->touch(new DateTimeImmutable());
     }
 
-    public function updateBalance(Money $balance) : void
+    public function updateBalance(Money $balance): void
     {
         $this->balance = $balance;
         $this->touch(new DateTimeImmutable());
     }
 
-    public function isBelowZero() : bool
+    public function isBelowZero(): bool
     {
         return $this->balance->isNegative();
     }

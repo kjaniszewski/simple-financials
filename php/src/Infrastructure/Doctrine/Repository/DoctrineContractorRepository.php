@@ -13,17 +13,17 @@ final class DoctrineContractorRepository implements ContractorRepository
     {
     }
 
-    public function get(ContractorId $id) : ?Contractor
+    public function get(ContractorId $id): ?Contractor
     {
         return $this->em->find(Contractor::class, $id);
     }
 
-    public function save(Contractor $contractor) : void
+    public function save(Contractor $contractor): void
     {
         $this->em->persist($contractor);
     }
 
-    public function iterateAll() : iterable
+    public function iterateAll(): iterable
     {
         $qb = $this->em->createQueryBuilder()
             ->select('c')

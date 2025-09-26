@@ -10,12 +10,12 @@ final class MoneyType extends Type
 {
     public const NAME = 'money_minor';
 
-    public function getSQLDeclaration(array $column, AbstractPlatform $platform) : string
+    public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
         return $platform->getBigIntTypeDeclarationSQL($column);
     }
 
-    public function convertToPHPValue($value, AbstractPlatform $platform) : ?Money
+    public function convertToPHPValue($value, AbstractPlatform $platform): ?Money
     {
         if ($value === null || $value instanceof Money) {
             return $value;
@@ -25,7 +25,7 @@ final class MoneyType extends Type
         return Money::fromMinor((int)$value);
     }
 
-    public function convertToDatabaseValue($value, AbstractPlatform $platform) : ?int
+    public function convertToDatabaseValue($value, AbstractPlatform $platform): ?int
     {
         if ($value === null) {
             return null;
@@ -35,12 +35,12 @@ final class MoneyType extends Type
         return $value instanceof Money ? $value->toMinor() : (int)$value;
     }
 
-    public function getName() : string
+    public function getName(): string
     {
         return self::NAME;
     }
 
-    public function requiresSQLCommentHint(AbstractPlatform $platform) : bool
+    public function requiresSQLCommentHint(AbstractPlatform $platform): bool
     {
         return true;
     }

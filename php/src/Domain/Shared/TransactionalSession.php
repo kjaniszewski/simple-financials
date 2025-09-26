@@ -10,5 +10,5 @@ interface TransactionalSession
      * @phpstan-param callable(): T $fn
      * @return T
      */
-    public function transactional(callable $fn) : mixed;
+    public function transactional(callable $fn): mixed;
 }

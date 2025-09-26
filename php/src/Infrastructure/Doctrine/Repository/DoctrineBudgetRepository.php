@@ -13,17 +13,17 @@ final class DoctrineBudgetRepository implements BudgetRepository
     {
     }
 
-    public function get(BudgetId $id) : ?Budget
+    public function get(BudgetId $id): ?Budget
     {
         return $this->em->find(Budget::class, $id);
     }
 
-    public function save(Budget $budget) : void
+    public function save(Budget $budget): void
     {
         $this->em->persist($budget);
     }
 
-    public function iterateAll() : iterable
+    public function iterateAll(): iterable
     {
         $qb = $this->em->createQueryBuilder()
             ->select('b')

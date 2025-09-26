@@ -8,14 +8,14 @@ abstract class AggregateRoot
     private array $domainEvents = [];
 
     /** @return array<object> */
-    public function pullDomainEvents() : array
+    public function pullDomainEvents(): array
     {
         $events = $this->domainEvents;
         $this->domainEvents = [];
         return $events;
     }
 
-    protected function record(object $event) : void
+    protected function record(object $event): void
     {
         $this->domainEvents[] = $event;
     }

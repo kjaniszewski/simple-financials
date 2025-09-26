@@ -15,12 +15,12 @@ final class DoctrineWarningRepository implements WarningRepository
     {
     }
 
-    public function save(Warning $warning) : void
+    public function save(Warning $warning): void
     {
         $this->em->persist($warning);
     }
 
-    public function findOpenBySubjectAndCategory(WarningSubject $subject, WarningCategory $category) : ?Warning
+    public function findOpenBySubjectAndCategory(WarningSubject $subject, WarningCategory $category): ?Warning
     {
         $qb = $this->em->createQueryBuilder()
             ->select('w')
@@ -42,7 +42,7 @@ final class DoctrineWarningRepository implements WarningRepository
         return $qb->getQuery()->getOneOrNullResult();
     }
 
-    public function iterateOpenByCategory(WarningCategory $category) : iterable
+    public function iterateOpenByCategory(WarningCategory $category): iterable
     {
         $qb = $this->em->createQueryBuilder()
             ->select('w')
