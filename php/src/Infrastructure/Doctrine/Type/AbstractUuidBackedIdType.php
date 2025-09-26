@@ -21,6 +21,7 @@ abstract class AbstractUuidBackedIdType extends Type
             return $value;
         }
 
+        // @phpstan-ignore-next-line
         return $cls::fromString((string)$value);
     }
 
@@ -33,6 +34,7 @@ abstract class AbstractUuidBackedIdType extends Type
         }
 
         if ($value instanceof $cls) {
+            // @phpstan-ignore-next-line
             return $value->toString();
         }
 

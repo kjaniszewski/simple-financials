@@ -12,8 +12,6 @@ final class Warning extends AggregateRoot
     use SoftDeletable;
     use Timestamps;
 
-    private DateTimeImmutable $createdAt;
-    private DateTimeImmutable $updatedAt;
     private WarningState $state;
     private ?DateTimeImmutable $closedAt = null;
 
@@ -68,6 +66,7 @@ final class Warning extends AggregateRoot
         }
 
         $this->state = WarningState::CLOSED;
+        $this->closedAt = new DateTimeImmutable();
         $this->touch(new DateTimeImmutable());
     }
 

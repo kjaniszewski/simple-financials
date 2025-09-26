@@ -16,19 +16,20 @@ final class ContractorWarningGenerator implements WarningGenerator
     private const THRESHOLD_MINOR = 15000 * 100;
 
     public function __construct(
-        private ContractorRepository $contractors,
-        private InvoiceRepository $invoices,
-        private WarningRepository $warnings,
-        private TransactionalSession $tx
+        private readonly ContractorRepository $contractors,
+        private readonly InvoiceRepository $invoices,
+        private readonly WarningRepository $warnings,
+        private readonly TransactionalSession $tx
     ) {
     }
 
     public function generate() : WarningGenerationReport
     {
         $report = WarningGenerationReport::empty(WarningCategory::CONTRACTOR_DEBT_LIMIT_EXCEEDED->value);
-        $now = new DateTimeImmutable();
 
-        return $this->tx->transactional(function () use ($report, $now) {
+        return $this->tx->transactional(function () use ($report) {
+            $now = new DateTimeImmutable();
+
             foreach ($this->contractors->iterateAll() as $contractor) {
                 $sumMinor = $this->invoices->overdueUnpaidTotalForContractor($contractor->id(), $now);
                 $subject = WarningSubject::contractor($contractor->id()->toString());
@@ -44,7 +45,7 @@ final class ContractorWarningGenerator implements WarningGenerator
                         $this->warnings->save($open);
                         $report->addSustained();
                     } else {
-                        $warning = Warning::open($subject, WarningCategory::CONTRACTOR_DEBT_LIMIT_EXCEEDED, $now);
+                        $warning = Warning::open($subject, WarningCategory::CONTRACTOR_DEBT_LIMIT_EXCEEDED);
                         $this->warnings->save($warning);
                         $report->addAdded();
                     }

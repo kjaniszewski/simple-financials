@@ -10,5 +10,8 @@ interface BudgetRepository
     public function get(BudgetId $id): ?Budget;
     public function save(Budget $budget): void;
 
-    public function iterateAll();
+    /**
+     * @return iterable<Budget>
+     */
+    public function iterateAll() : iterable;
 }

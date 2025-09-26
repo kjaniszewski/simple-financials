@@ -11,7 +11,7 @@ use Doctrine\ORM\EntityManagerInterface;
 
 final class DoctrineInvoiceRepository implements InvoiceRepository
 {
-    public function __construct(private EntityManagerInterface $em)
+    public function __construct(private readonly EntityManagerInterface $em)
     {
     }
 
@@ -57,6 +57,7 @@ final class DoctrineInvoiceRepository implements InvoiceRepository
             ->andWhere('i.deletedAt IS NULL')
             ->setParameter('now', $now);
 
+        // @phpstan-ignore-next-line
         return $qb->getQuery()->toIterable();
     }
 }

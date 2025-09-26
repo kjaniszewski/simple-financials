@@ -9,7 +9,7 @@ final class DoctrineTransactionalSession implements TransactionalSession
 {
     public function __construct(private EntityManagerInterface $em) {}
 
-    public function transactional(callable $fn)
+    public function transactional(callable $fn) : mixed
     {
         return $this->em->wrapInTransaction(function () use ($fn) {
             $result = $fn();

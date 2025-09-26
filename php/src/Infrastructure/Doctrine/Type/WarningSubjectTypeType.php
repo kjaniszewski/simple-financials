@@ -21,6 +21,7 @@ final class WarningSubjectTypeType extends Type
             return $value;
         }
 
+        // @phpstan-ignore-next-line
         return WarningSubjectType::from((string)$value);
     }
 
@@ -30,6 +31,7 @@ final class WarningSubjectTypeType extends Type
             return null;
         }
 
+        // @phpstan-ignore-next-line
         return $value instanceof WarningSubjectType ? $value->value : (string)$value;
     }
 

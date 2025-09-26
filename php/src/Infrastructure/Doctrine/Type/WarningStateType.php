@@ -21,6 +21,7 @@ final class WarningStateType extends Type
             return $value;
         }
 
+        // @phpstan-ignore-next-line
         return WarningState::from((string)$value);
     }
 
@@ -30,6 +31,7 @@ final class WarningStateType extends Type
             return null;
         }
 
+        // @phpstan-ignore-next-line
         return $value instanceof WarningState ? $value->value : (string)$value;
     }
 

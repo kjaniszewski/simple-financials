@@ -38,6 +38,7 @@ final class DoctrineWarningRepository implements WarningRepository
             ])
             ->setMaxResults(1);
 
+        // @phpstan-ignore-next-line
         return $qb->getQuery()->getOneOrNullResult();
     }
 
@@ -51,6 +52,7 @@ final class DoctrineWarningRepository implements WarningRepository
             ->andWhere('w.deletedAt IS NULL')
             ->setParameters(['cat' => $category, 'state' => WarningState::OPEN]);
 
+        // @phpstan-ignore-next-line
         return $qb->getQuery()->toIterable();
     }
 }

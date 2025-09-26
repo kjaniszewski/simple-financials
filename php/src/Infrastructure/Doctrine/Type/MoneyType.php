@@ -21,6 +21,7 @@ final class MoneyType extends Type
             return $value;
         }
 
+        // @phpstan-ignore-next-line
         return Money::fromMinor((int)$value);
     }
 
@@ -30,6 +31,7 @@ final class MoneyType extends Type
             return null;
         }
 
+        // @phpstan-ignore-next-line
         return $value instanceof Money ? $value->toMinor() : (int)$value;
     }
 

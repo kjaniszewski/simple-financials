@@ -20,5 +20,8 @@ interface WarningRepository
         WarningCategory $category
     ) : ?Warning;
 
-    public function iterateOpenByCategory(WarningCategory $category);
+    /**
+     * @return iterable<Warning>
+     */
+    public function iterateOpenByCategory(WarningCategory $category) : iterable;
 }

@@ -10,13 +10,17 @@ use DateTimeImmutable;
 
 interface InvoiceRepository
 {
-    public function get(InvoiceId $id): ?Invoice;
-    public function save(Invoice $invoice): void;
+    public function get(InvoiceId $id) : ?Invoice;
+
+    public function save(Invoice $invoice) : void;
 
     public function overdueUnpaidTotalForContractor(
         ContractorId $contractorId,
         DateTimeImmutable $now
-    );
+    ) : int;
 
-    public function iterateOverdueUnpaid(DateTimeImmutable $now);
+    /**
+     * @return iterable<Invoice>
+     */
+    public function iterateOverdueUnpaid(DateTimeImmutable $now) : iterable;
 }

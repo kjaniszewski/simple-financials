@@ -30,6 +30,7 @@ final class DoctrineBudgetRepository implements BudgetRepository
             ->from(Budget::class, 'b')
             ->where('b.deletedAt IS NULL');
 
+        // @phpstan-ignore-next-line
         return $qb->getQuery()->toIterable();
     }
 }

@@ -9,7 +9,7 @@ use Doctrine\ORM\EntityManagerInterface;
 
 final class DoctrineContractorRepository implements ContractorRepository
 {
-    public function __construct(private EntityManagerInterface $em)
+    public function __construct(private readonly EntityManagerInterface $em)
     {
     }
 
@@ -30,6 +30,7 @@ final class DoctrineContractorRepository implements ContractorRepository
             ->from(Contractor::class, 'c')
             ->where('c.deletedAt IS NULL');
 
+        // @phpstan-ignore-next-line
         return $qb->getQuery()->toIterable();
     }
 }

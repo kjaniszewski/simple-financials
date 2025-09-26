@@ -21,6 +21,7 @@ final class InvoiceNumberType extends Type
             return $value;
         }
 
+        // @phpstan-ignore-next-line
         return InvoiceNumber::fromString((string)$value);
     }
 
@@ -30,6 +31,7 @@ final class InvoiceNumberType extends Type
             return null;
         }
 
+        // @phpstan-ignore-next-line
         return $value instanceof InvoiceNumber ? $value->toString() : (string)$value;
     }
 

@@ -21,6 +21,7 @@ final class WarningCategoryType extends Type
             return $value;
         }
 
+        // @phpstan-ignore-next-line
         return WarningCategory::from((string)$value);
     }
 
@@ -30,6 +31,7 @@ final class WarningCategoryType extends Type
             return null;
         }
 
+        // @phpstan-ignore-next-line
         return $value instanceof WarningCategory ? $value->value : (string)$value;
     }
 

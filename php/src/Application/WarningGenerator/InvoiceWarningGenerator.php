@@ -21,9 +21,9 @@ final class InvoiceWarningGenerator implements WarningGenerator
     public function generate(): WarningGenerationReport
     {
         $report = WarningGenerationReport::empty(WarningCategory::INVOICE_OVERDUE->value);
-        $now = new DateTimeImmutable();
 
-        return $this->tx->transactional(function () use ($report, $now) {
+        return $this->tx->transactional(function () use ($report) {
+            $now = new DateTimeImmutable();
             $activeSubjects = [];
 
             foreach ($this->invoices->iterateOverdueUnpaid($now) as $invoice) {
@@ -32,11 +32,11 @@ final class InvoiceWarningGenerator implements WarningGenerator
 
                 $open = $this->warnings->findOpenBySubjectAndCategory($subject, WarningCategory::INVOICE_OVERDUE);
                 if ($open) {
-                    $open->sustain($now);
+                    $open->sustain();
                     $this->warnings->save($open);
                     $report->addSustained();
                 } else {
-                    $warning = Warning::open($subject, WarningCategory::INVOICE_OVERDUE, $now);
+                    $warning = Warning::open($subject, WarningCategory::INVOICE_OVERDUE);
                     $this->warnings->save($warning);
                     $report->addAdded();
                 }
@@ -44,7 +44,7 @@ final class InvoiceWarningGenerator implements WarningGenerator
 
             foreach ($this->warnings->iterateOpenByCategory(WarningCategory::INVOICE_OVERDUE) as $open) {
                 if (!isset($activeSubjects[$open->subject()->id()])) {
-                    $open->close($now);
+                    $open->close();
                     $this->warnings->save($open);
                     $report->addClosed();
                 }
