@@ -1,0 +1,38 @@
+App\Domain\Finance\Invoice\Invoice:
+    type: entity
+    table: invoices
+    id:
+        id:
+            column: id
+            type: invoice_id
+            generator: { strategy: NONE }
+    fields:
+        number:
+            type: invoice_number
+            column: number
+            unique: true
+        contractorId:
+            type: contractor_id
+            column: contractor_id
+        amount:
+            type: money_minor
+            column: amount_minor
+        paid:
+            type: boolean
+            column: paid
+        dueDate:
+            type: datetime_immutable
+            column: due_date
+        createdAt:
+            type: datetime_immutable
+            column: created_at
+        updatedAt:
+            type: datetime_immutable
+            column: updated_at
+        deletedAt:
+            type: datetime_immutable
+            nullable: true
+            column: deleted_at
+    indexes:
+        invoices_idx_contractor_due:
+            columns: [ contractor_id, paid, due_date ]
