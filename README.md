@@ -5,15 +5,10 @@
 - [Wymagania wstępne](#wymagania-wstępne)
 - [Szybki start (bez Dockera)](#szybki-start-bez-dockera)
 - [Szybki start (Docker/Docker Compose)](#szybki-start-dockerdocker-compose)
-- [Migracje i dane startowe (fixtures)](#migracje-i-dane-startowe-fixtures)
 - [Komenda: generowanie ostrzeżeń](#komenda-generowanie-ostrzeżeń)
 - [Architektura i decyzje projektowe](#architektura-i-decyzje-projektowe)
-- [Model domenowy i reguły](#model-domenowy-i-reguły)
 - [Standardy kodu i analiza statyczna](#standardy-kodu-i-analiza-statyczna)
-- [Testy](#testy)
-- [Gałąź i PR/MR](#gałąź-i-prmr)
 - [Założenia i uproszczenia](#założenia-i-uproszczenia)
-- [Troubleshooting](#troubleshooting)
 
 ---
 

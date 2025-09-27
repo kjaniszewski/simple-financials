@@ -24,6 +24,7 @@ final class BudgetWarningGenerator implements WarningGenerator
 
         return $this->tx->transactional(fn: function () use ($report): WarningGenerationReport {
             $activeSubjects = [];
+            $closedSubjects = [];
 
             foreach ($this->budgets->iterateAll() as $budget) {
                 $subject = WarningSubject::budget($budget->id()->toString());
@@ -43,6 +44,7 @@ final class BudgetWarningGenerator implements WarningGenerator
                 } else {
                     $open = $this->warnings->findOpenBySubjectAndCategory($subject, WarningCategory::BUDGET_BELOW_ZERO);
                     if ($open) {
+                        $closedSubjects[$subject->id()] = true;
                         $open->close();
                         $this->warnings->save($open);
                         $report->addClosed();
@@ -51,7 +53,7 @@ final class BudgetWarningGenerator implements WarningGenerator
             }
 
             foreach ($this->warnings->iterateOpenByCategory(WarningCategory::BUDGET_BELOW_ZERO) as $open) {
-                if (!isset($activeSubjects[$open->subject()->id()])) {
+                if (!isset($activeSubjects[$open->subject()->id()]) && !isset($closedSubjects[$open->subject()->id()])) {
                     $open->close();
                     $this->warnings->save($open);
                     $report->addClosed();
